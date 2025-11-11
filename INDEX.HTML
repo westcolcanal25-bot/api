@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regenerar Sitio</title>
+  <style>
+    body {
+      background-color: #f3f4f6;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #111827;
+    }
+
+    button {
+      background-color: #3b82f6;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: #2563eb;
+    }
+
+    .success {
+      color: green;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    .error {
+      color: red;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Regenerar sitio</h1>
+    <button onclick="rebuildSite()">🔄 Regenerar ahora</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+
+    const URL_VERCEL = "https://api.vercel.com/v1/integrations/deploy/prj_C96I6c8n2tf6ps32ldjVKeJUegG2/EM9fHZsSI4"
+    async function rebuildSite() {
+      const button = document.querySelector("button");
+      const status = document.getElementById("status");
+      button.disabled = true;
+      status.textContent = "Enviando...";
+      try {
+        const res = await fetch(URL_VERCEL, {
+          method: "POST"
+        });
+
+        if (res.ok) {
+          status.textContent = "✅ Sitio regenerado con éxito.";
+          status.className = "success";
+        } else {
+          throw new Error("Fallo en la regeneración");
+        }
+      } catch (err) {
+        status.textContent = "❌ Error al regenerar el sitio.";
+        status.className = "error";
+      } finally {
+        button.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
